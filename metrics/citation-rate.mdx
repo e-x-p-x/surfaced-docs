@@ -17,6 +17,8 @@ citation rate = responses citing your domain ÷ responses that contained any sou
 
 A response counts once no matter how many of your pages it cites. Subdomains of your domain count as yours.
 
+For **Kimi API**, Surfaced counts a citation when a link in the answer matches a URL returned by Perplexity Search for that answer. If the only verified link points to a competitor, the answer counts in the denominator and your domain gets zero citations. If no link matches, citation coverage is unavailable. Surfaced excludes that answer from the citation rate and still checks it for brand mentions.
+
 ## Worked example
 
 A period collects 2,140 responses. Of those, 1,840 included at least one source link, and 442 of those cited your domain.
@@ -41,9 +43,9 @@ The second KPI card on [Analytics](/insights/analytics). The sources themselves,
 
 | | Citation rate | Citation share |
 | --- | --- | --- |
-| Question | Of the answers with sources, how many cite *us*? | Of all answers, how many cite *anything*? |
+| Question | Of the answers with sources, how many cite *us*? | Of answers with measurable citation coverage, how many cite *anything*? |
 | Numerator | Responses citing your domain | Responses citing any source |
-| Denominator | Responses with any source link | Responses that produced output |
+| Denominator | Responses with any source link | Responses with output and measurable citation coverage |
 | Page | [Analytics](/insights/analytics) | [Sources](/insights/sources) |
 
 Citation share measures the platforms' behaviour. Citation rate measures yours. They will not match, and neither is wrong.

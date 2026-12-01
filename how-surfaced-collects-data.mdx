@@ -15,7 +15,9 @@ Each answer is stored whole. From it, Surfaced records:
 2. **Which other brands were named**, and how often.
 3. **Where you were ranked**, if the answer ranked anything.
 4. **How you were described**: positive, neutral or negative.
-5. **Every source the answer cited**, as a URL and a domain.
+5. **The sources Surfaced can verify for that platform**, as URLs and domains.
+
+If you select **Kimi API**, the stored answer comes from Moonshot’s model through Vercel AI Gateway. For citations, Surfaced matches links in that answer to URLs from the Perplexity Search call. An answer can still contribute a brand mention when its [citation coverage](/metrics/citation-rate) is unavailable.
 
 Every figure in the product is an aggregation of those five things. There is no modelling step and no estimation from search volume, which is why a number can always be traced back to the answers behind it.
 
