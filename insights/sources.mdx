@@ -21,7 +21,7 @@ A four-minute walkthrough of this screen on a real workspace: every cited site i
 
 Three figures across the top:
 
-- **Citation share.** The share of answers in the period that cited *any* source. This is a property of the platforms rather than of you. See [citation rate](/metrics/citation-rate) for the difference.
+- **Citation share.** Among answers with measurable citation coverage, the share that cited *any* source. This is a property of the platforms rather than of you. See [citation rate](/metrics/citation-rate) for the difference.
 - **Citations.** How many citation rows the period contains.
 - **Unique domains.** How many distinct domains were cited.
 
@@ -45,6 +45,8 @@ Above the table, **Your sites** summarises how often your own domains were cited
 ## What counts as a citation
 
 One row per answer per URL. If an answer cites the same page twice, that is one citation; if it cites two of your pages, that is two.
+
+For **Kimi API**, a source appears here only when its URL occurs in both the answer and its Perplexity Search results. If no URL matches, Surfaced marks citation coverage unavailable and excludes the answer from citation share.
 
 The domain is taken from the URL, lowercased, with `www.` removed, so `www.example.com` and `example.com` are one row. Different subdomains are not merged, because they are usually different properties.
 
