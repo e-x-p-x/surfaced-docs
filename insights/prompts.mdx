@@ -14,7 +14,16 @@ A four-minute walkthrough of this screen on a real workspace: the questions Surf
 </Frame>
 
 <Frame>
-  <img src="/images/prompts.webp" alt="The Prompts table with two questions expanded into their language variants. Each parent row carries a 'Multilingual group' badge and lists its EN, DE, FR, IT, JA and NL children indented beneath it, every row tagged with its topic and marked 'Not classified' for branded or unbranded scope." />
+  <img
+    className="block dark:hidden"
+    alt="The Prompts table with a question expanded into its six languages. Each row shows its language, brand visibility, the engines that mentioned the brand, share of voice and tags."
+    src="/images/prompts-light.webp"
+  />
+  <img
+    className="hidden dark:block"
+    alt="The Prompts table with a question expanded into its six languages. Each row shows its language, brand visibility, the engines that mentioned the brand, share of voice and tags."
+    src="/images/prompts-dark.webp"
+  />
 </Frame>
 
 ## What is on the page
@@ -47,16 +56,16 @@ Reading three or four answers teaches you more about a bad number than any chart
 
 ## Controls
 
-Search, sorting on every column, and **group by**: funnel stage, tags, language, asked-from country, brand visibility band, or branded/unbranded. Grouping by brand visibility is the fastest way to see your worst questions together.
+Search, sorting on every column, and **group by**: funnel stage, tags, language, asked-from country, brand visibility band, or whether the question names your brand. Grouping by brand visibility is the fastest way to see your worst questions together.
 
 The toolbar also shows your **response budget** rather than a prompt limit: how many tracked responses this prompt set will use against what is left this month. It warns as you approach the limit and never blocks you from adding. There is no cap on how many prompts you may save, since what costs is running them. See [Billing and usage](/account/billing-and-usage).
 
 ## Adding prompts
 
-Three ways, all from the **Add Prompt** button and its menu:
+Three ways, all from the **Add prompt** button and its menu:
 
-- **Quick Add (single line).** One line in the table, defaults applied.
-- **Add Manually.** The full sheet. It always creates a group: the question in your workspace's primary language, plus any language-and-country variants you add, with auto-translation you can edit or re-run.
+- **Quick add in table.** One line in the table, defaults applied. Available once you have active prompts.
+- **Add manually.** The full sheet. It always creates a group: the question in your workspace's primary language, plus any language-and-country variants you add, with auto-translation you can edit or re-run.
 - **Suggest a prompt.** Surfaced proposes a handful of questions based on your brand and site. Nothing is saved until you accept one.
 
 If the workspace has no prompts at all, the empty state generates a set for you to choose from. Generated prompts appear in the table **inactive**: nothing is tracked, and nothing costs you a response, until you activate the ones you want.

@@ -4,18 +4,18 @@
   "name": "Surfaced",
   "description": "How to set up Surfaced, read your AI-visibility results, and act on them.",
   "colors": {
-    "primary": "#28030f",
+    "primary": "#1c1c20",
     "light": "#f8ef32",
     "dark": "#f8ef32"
   },
   "appearance": {
-    "default": "light",
-    "strict": true
+    "default": "system",
+    "strict": false
   },
   "fonts": {
     "heading": {
-      "family": "Geist",
-      "weight": 800
+      "family": "Bricolage Grotesque",
+      "weight": 700
     },
     "body": {
       "family": "Geist",
@@ -24,8 +24,8 @@
   },
   "favicon": "/favicon.svg",
   "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg",
+    "light": "/images/logo-light.png",
+    "dark": "/images/logo-dark.png",
     "href": "https://www.getsurfaced.ai"
   },
   "navigation": {
@@ -47,6 +47,7 @@
             "group": "Set up",
             "pages": [
               "set-up/workspace",
+              "content/business-profile",
               "set-up/prompts",
               "set-up/competitors",
               "set-up/markets-and-languages",
@@ -92,7 +93,6 @@
               "content/content-agent",
               "content/content-engine",
               "content/knowledge",
-              "content/business-profile",
               "content/product-catalogue"
             ]
           },
@@ -166,7 +166,7 @@
     ],
     "primary": {
       "type": "button",
-      "label": "Open Surfaced",
+      "label": "Go to Dashboard",
       "href": "https://www.getsurfaced.ai/app"
     }
   },
@@ -219,6 +219,10 @@
           {
             "label": "Changelog",
             "href": "/changelog"
+          },
+          {
+            "label": "Contact support",
+            "href": "https://www.getsurfaced.ai/contact"
           }
         ]
       }
@@ -227,6 +231,12 @@
   "seo": {
     "metatags": {
       "og:site_name": "Surfaced help centre"
+    }
+  },
+  "background": {
+    "color": {
+      "light": "#ffffff",
+      "dark": "#000000"
     }
   }
 }
