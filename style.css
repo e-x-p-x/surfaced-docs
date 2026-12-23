@@ -298,3 +298,15 @@ footer a:not(:has(> svg)):not([href*="mintlify"]):hover {
   text-decoration: underline;
   text-decoration-thickness: 1.5px;
 }
+
+/* ---------------------------------------------------------------------------
+ * Screenshots with a light and a dark version
+ *
+ * Each version sits in its own <Frame>. Mintlify hides the content of the one
+ * that does not match the theme but leaves its border behind as an empty
+ * strip, so the whole frame is hidden here.
+ * ------------------------------------------------------------------------ */
+:root.dark .frame:has(> .mint-block.dark\:mint-hidden),
+:root:not(.dark) .frame:has(> .mint-hidden.dark\:mint-block) {
+  display: none;
+}
