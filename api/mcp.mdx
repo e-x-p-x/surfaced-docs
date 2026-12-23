@@ -56,7 +56,7 @@ Every tool is a route on the [public API](/api/public-api), run through the same
 | Workspace | `get_workspace`, `update_workspace` |
 | Insights | `get_analytics_summary`, `get_analytics_trend`, `list_prompts`, `list_prompt_searches`, `list_sources`, `list_competitors`, `list_tracking_runs`, `start_tracking_run`, `get_audit_report` |
 | Improve | `list_actions`, `get_action`, `accept_action`, `write_brief_for_action`, `complete_action`, `decline_action` |
-| Content | `list_briefs`, `get_brief`, `create_briefs`, `start_brief_run`, `retry_brief_run`, `get_article`, `list_articles`, `publish_article` |
+| Content | `list_briefs`, `get_brief`, `create_briefs`, `start_brief_run`, `get_brief_run`, `retry_brief_run`, `get_article`, `list_articles`, `publish_article` |
 | Content Agent | `get_content_agent` |
 | Knowledge | `search_knowledge` |
 
@@ -76,9 +76,9 @@ If you belong to several and do not name one, the call fails with `WORKSPACE_REQ
 
 The same limits as the API. An OAuth connection gets its own allowance per app, so connecting a second assistant does not eat the first one's requests.
 
-Your plan's monthly quotas — tracked responses, articles — are per workspace and are **not** multiplied by the number of connected apps. Two assistants share one monthly allowance.
+Your plan's monthly quotas (tracked responses and content items) are shared by every workspace in your organization and are **not** multiplied by the number of connected apps. Two assistants share one monthly allowance.
 
-`apiAccess` has to be on for your plan, or workspace calls return `402 BILLING_LIMIT`.
+Every plan on the [pricing page](https://www.getsurfaced.ai/pricing) includes API and AI assistant access, Free included.
 
 ## Reviewing and revoking
 
@@ -92,6 +92,6 @@ An OAuth token is not an app session: it reaches the API and nothing else.
 
 **Every call returns `WORKSPACE_REQUIRED`.** You are in more than one workspace; name the one you want.
 
-**`402 BILLING_LIMIT`.** Your plan does not include API access. See [Billing and usage](/account/billing-and-usage).
+**`402 BILLING_LIMIT`.** API access is switched off for your organization's plan. Every plan on the pricing page includes it, so contact [support](mailto:support@getsurfaced.ai) if you see this.
 
 **`403`.** Your role cannot do what was asked. Roles apply to assistants exactly as they do to you — see [Members and roles](/account/members-and-roles).
