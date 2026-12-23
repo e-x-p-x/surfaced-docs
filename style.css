@@ -3,41 +3,30 @@
  *
  * Mintlify picks any .css file in the content directory up automatically, so
  * this file is never imported anywhere. What it cannot express lives in
- * docs.json: the palette (`colors`), Geist (`fonts`) and light-only
- * (`appearance.strict`). This file is only for what those keys cannot reach.
+ * docs.json: the palette (`colors`), the page background (`background`), the
+ * typefaces (`fonts`) and light/dark (`appearance`). This file is only for
+ * what those keys cannot reach.
  *
- * The brand is LIGHT ONLY — cream ground, burgundy ink, yellow accent. There
- * is no dark palette to be faithful to, which is why docs.json pins
- * `appearance.strict` rather than this file guessing at dark-mode values.
- *
- * Source of truth is the live site getsurfaced.ai, not the product repo:
- * ground #f9f4f1, ink #28030f, accent #f8ef32, Geist.
+ * The brand is white and graphite, black in dark mode, with a yellow accent.
+ * Bricolage Grotesque for the wordmark and headings, Geist for everything
+ * else. Source of truth: `.context/ui/marketing-style-guide.md` and
+ * `app/globals.css` in the product repo.
  */
 
 :root {
-  --surfaced-ground: #f9f4f1;
-  --surfaced-ink: #28030f;
+  --surfaced-ink: #1c1c20;
   --surfaced-accent: #f8ef32;
-  --surfaced-border: #ddd5cc;
-  --surfaced-muted: #6b5e54;
+  --surfaced-accent-ink: #1c1c20;
+  --surfaced-border: #e4e4e6;
+  --surfaced-muted: #55565d;
+  --surfaced-surface: #ffffff;
 }
 
-/* ---------------------------------------------------------------------------
- * Ground
- *
- * Mintlify's light theme is white. The brand ground is cream, and the cards,
- * code blocks and tables stay white on top of it — the same relationship the
- * marketing site has.
- *
- * `html.light`, not a bare `html`. Mintlify paints the page on the theme class
- * it puts on the root element, so a plain `html { background }` here loses on
- * specificity (0,0,1 against 0,1,1) and the page stayed white. `!important`
- * on top of that, because the theme rule is generated and may gain a selector.
- * ------------------------------------------------------------------------ */
-html.light,
-html.light body,
-:root.light {
-  background-color: var(--surfaced-ground) !important;
+:root.dark {
+  --surfaced-ink: #fafafa;
+  --surfaced-border: #292929;
+  --surfaced-muted: #c4c4c4;
+  --surfaced-surface: #0d0d0d;
 }
 
 /* ---------------------------------------------------------------------------
@@ -52,14 +41,8 @@ html.light body,
  * label would be white on yellow — about 1.3:1. Forcing it to ink is the one
  * correction this file has to make.
  *
- * Weight and case match the marketing site's HERO button, "CHECK VISIBILITY",
- * measured on the live page: Geist 700, uppercase, 0.7px of tracking at 14px
- * (0.05em, so it holds if the size changes), ink on yellow.
- *
- * The marketing header button ("Get started") is the quieter 500/sentence
- * case, and matching it by position was tried and rejected: this is the only
- * call to action in the whole help centre, so it gets the treatment the brand
- * uses when it actually wants to be pressed.
+ * Weight, case and corner radius match the site's primary button ("Run free
+ * scan"): Geist 600, sentence case, 10px, graphite on yellow in both modes.
  *
  * Targeted by `#topbar-cta-button` rather than by the Tailwind classes on the
  * anchor, which are generated and will not survive a Mintlify release.
@@ -69,73 +52,64 @@ html.light body,
 #topbar-cta-button a div,
 .topbar-cta-button a,
 .topbar-cta-button a span {
-  color: var(--surfaced-ink) !important;
+  color: var(--surfaced-accent-ink) !important;
 }
 
 /*
  * The weight has to be set on the DESCENDANTS, not just the anchor. The label
- * is a nested `<span class="text-white">`, and Mintlify gives it its own
- * font-weight, so it computed 400 while the anchor computed 700 and the button
- * rendered light. Setting it on the anchor alone looks right in devtools and
- * wrong on screen.
- *
- * 800, not 700: Mintlify loads exactly two Geist faces, 400 and 800. There is
- * no 700 file, so asking for 700 relies on the browser's nearest-face match.
- * Naming the face that is actually loaded removes the guesswork.
+ * is a nested `<span>` with its own font-weight, so setting it on the anchor
+ * alone looks right in devtools and wrong on screen.
  */
 #topbar-cta-button a,
 #topbar-cta-button a *,
 .topbar-cta-button a,
 .topbar-cta-button a * {
-  font-weight: 800 !important;
+  font-weight: 600 !important;
 }
 
-#topbar-cta-button a,
-.topbar-cta-button a {
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+#topbar-cta-button a > span:first-child,
+.topbar-cta-button a > span:first-child {
+  border-radius: 10px;
 }
 
 /* The chevron rides on `currentColor` in some builds and a fill in others. */
 #topbar-cta-button a svg,
 .topbar-cta-button a svg {
-  color: var(--surfaced-ink) !important;
+  color: var(--surfaced-accent-ink) !important;
   fill: currentColor;
 }
 
 /* ---------------------------------------------------------------------------
  * Headings
  *
- * The marketing h1 is `font-black leading-[0.9] tracking-tight`. Mintlify
- * ships headings at 600, which reads as a different brand beside the site.
- * Geist is a variable font on Google Fonts, so 900 is real rather than
- * synthesised.
+ * The site sets headings in Bricolage Grotesque with tight tracking, and the
+ * app's page titles use the same face at 700.
  * ------------------------------------------------------------------------ */
 h1,
 #page-title,
 h1#page-title {
-  font-weight: 900 !important;
-  letter-spacing: -0.03em;
-  line-height: 0.95;
+  font-weight: 700 !important;
+  letter-spacing: -0.026em;
+  line-height: 1.05;
   color: var(--surfaced-ink);
 }
 
 h2,
 h3 {
   font-weight: 700;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
   color: var(--surfaced-ink);
 }
 
 /* ---------------------------------------------------------------------------
  * Surfaces
  *
- * Cards and code blocks keep a white fill so they lift off the cream, and
- * borders take the brand's warm grey instead of Tailwind's cool one.
+ * Tables and code blocks take the brand's card fill and hairline, so they
+ * match the site in both light and dark mode.
  * ------------------------------------------------------------------------ */
 #content-area table,
 #content-area pre {
-  background-color: #fff;
+  background-color: var(--surfaced-surface);
 }
 
 #content-area table th,
@@ -147,7 +121,7 @@ h3 {
  * Footer
  *
  * Mintlify's footer wrapper carries 112px of bottom padding on desktop, which
- * leaves a screen of empty cream under "Powered by mintlify" on every page.
+ * leaves a screen of empty space under "Powered by mintlify" on every page.
  * Cut to something that still breathes.
  * ------------------------------------------------------------------------ */
 footer > div {
